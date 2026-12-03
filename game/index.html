@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>LEXICHAIN — words in motion</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Lexichain home"><span class="brand-mark">L</span><span>LEXICHAIN</span></a>
+      <span class="topnote">A word game in motion <i></i></span>
+    </header>
+
+    <section class="screen title-screen" id="screenTitle" aria-labelledby="titleHeading">
+      <div class="title-copy">
+        <p class="eyebrow">CONNECT LETTERS · KEEP THE THREAD</p>
+        <h1 id="titleHeading">Words that<br><em>lead somewhere.</em></h1>
+        <p class="intro">Trace a word through the letter field. Then let its last letter choose your next move.</p>
+      </div>
+      <div class="howto-card">
+        <div class="twist-tag"><span class="twist-dot"></span> THE CHAIN RULE</div>
+        <p class="twist-copy">Your first word is free. Every word after must begin with the <b>last letter</b> of the one before it. Keep the chain alive to climb from <b>×1 to ×5</b>.</p>
+        <div class="example-chain"><span>GLOW</span><b>→</b><span>WATER</span><b>→</b><span>RIVER</span></div>
+        <div class="rule-divider"></div>
+        <div class="howto-bottom">
+          <div><span class="mini-label">HOW TO TRACE</span><p>Click neighboring tiles (diagonals count) or type letters. Each tile once. Words are 3–8 letters.</p></div>
+          <div class="gold-key"><span class="gold-sample">2×</span><span>Gold tile<br>doubles its letter</span></div>
+        </div>
+        <div class="controls-line"><span><kbd>ENTER</kbd> submit</span><span><kbd>⌫</kbd> undo</span><span><kbd>ESC</kbd> clear</span><span>2 min · used tiles refill</span></div>
+      </div>
+      <button class="primary-button start-button" id="startButton">Start a chain <span>↗</span></button>
+      <div class="title-foot"><span>ONE GRID · ONE THREAD · TWO MINUTES</span><span>Good words travel.</span></div>
+    </section>
+
+    <section class="screen play-screen" id="screenPlay" aria-label="Word game" hidden>
+      <div class="play-heading"><div><p class="eyebrow">ROUND <span id="levelLabel">01</span></p><h1>Find your next word.</h1></div><div class="timer-card"><span class="mini-label">TIME LEFT</span><strong id="timerText">2:00</strong><div class="meter"><span id="timerBar"></span></div></div></div>
+      <div class="play-layout">
+        <section class="board-card" aria-label="Letter grid">
+          <div class="board-top"><span class="mini-label">LETTER FIELD</span><span class="adjacency-note">8-way neighbors · diagonals count</span></div>
+          <div class="grid" id="tiles" role="group" aria-label="5 by 5 letter grid"></div>
+          <div class="board-bottom"><span><i class="legend-gold"></i> GOLD · DOUBLE LETTER</span><span id="seedLabel">SEED 1</span></div>
+        </section>
+        <aside class="side-column">
+          <section class="chain-card">
+            <div class="card-label-row"><span class="mini-label">YOUR CHAIN</span><span class="chain-step" id="chainCount">00 WORDS</span></div>
+            <div class="chain-last"><span class="chain-letter" id="chainLetter">·</span><div><small>NEXT WORD STARTS WITH</small><strong id="chainStart">ANY LETTER</strong></div><strong class="multiplier" id="multiplier">×1</strong></div>
+            <div class="chain-line"><span id="chainProgress"></span></div>
+          </section>
+          <section class="compose-card">
+            <div class="card-label-row"><span class="mini-label">YOUR WORD</span><span class="word-count" id="wordLength">0 / 8</span></div>
+            <div class="word-display" id="wordDisplay" aria-live="polite">Choose a tile to begin</div>
+            <div class="feedback calm" id="feedback" aria-live="polite">Find your first word.</div>
+            <div class="compose-actions"><button class="quiet-button" id="clearButton">CLEAR <span>ESC</span></button><button class="primary-button submit-button" id="submitButton">Submit <span>↵</span></button></div>
+          </section>
+          <section class="score-card">
+            <div class="score-row"><div><span class="mini-label">SCORE</span><strong id="scoreValue">0</strong></div><div class="target-box"><span class="mini-label">LEVEL TARGET</span><strong id="targetText">0 / 95</strong></div></div>
+            <div class="meter target-meter"><span id="targetBar"></span></div>
+            <div class="score-bottom"><span>Best word <b id="bestWord">—</b></span><span class="popup" id="scorePopup"></span></div>
+            <div class="level-note" id="levelNote" hidden></div>
+          </section>
+          <section class="found-card"><div class="card-label-row"><span class="mini-label">WORDS FOUND</span><span class="chain-step" id="foundCount">00</span></div><div class="found-list" id="foundList"><span class="empty-found">Your first word will start the story.</span></div></section>
+        </aside>
+      </div>
+      <footer class="play-foot"><span>TYPE A LETTER · CLICK AN ADJACENT TILE · ENTER TO SUBMIT</span><span>Need an E? Find the last letter above.</span></footer>
+    </section>
+
+    <section class="screen end-screen" id="screenOver" aria-labelledby="endHeading" hidden>
+      <div class="end-orbit orbit-one"></div><div class="end-orbit orbit-two"></div>
+      <p class="eyebrow">TIME · WELL · SPENT</p>
+      <h1 id="endHeading">The thread ends<br><em>here.</em></h1>
+      <p class="end-lead">Every word left a trail. Here's where yours went.</p>
+      <div class="end-score"><span class="mini-label">FINAL SCORE</span><strong id="endScore">0</strong><span>POINTS</span></div>
+      <div class="end-stats"><div><span class="mini-label">LEVEL REACHED</span><strong id="endLevel">01</strong></div><div><span class="mini-label">BEST WORD</span><strong id="endBest">—</strong></div><div><span class="mini-label">WORDS FOUND</span><strong id="endWords">0</strong></div></div>
+      <div class="end-words" id="endWordList"></div>
+      <button class="primary-button" id="againButton">Play again <span>↗</span></button>
+      <p class="end-foot">The next chain is one click away.</p>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
